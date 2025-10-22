@@ -55,7 +55,11 @@ case $choice in
         echo "🚀 启动调度器..."
         echo "💡 提示: 按 Ctrl+C 停止"
         echo ""
-        python3 scheduler.py
+        
+        # 获取项目根目录（向上一层）
+        PROJECT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && cd .. && pwd )"
+        cd "$PROJECT_DIR"
+        python3 src/scheduler.py
         ;;
     0)
         echo ""

@@ -7,9 +7,9 @@ echo ""
 # 获取当前用户
 CURRENT_USER=$(whoami)
 
-# 获取项目路径
-SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
-PYTHON_SCRIPT="$SCRIPT_DIR/leetcode_notes_crawler.py"
+# 获取项目路径（脚本在 scripts 目录，项目根目录在上一层）
+SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && cd .. && pwd )"
+PYTHON_SCRIPT="$SCRIPT_DIR/src/leetcode_notes_crawler.py"
 LOG_FILE="$SCRIPT_DIR/sync.log"
 ERROR_LOG="$SCRIPT_DIR/sync_error.log"
 

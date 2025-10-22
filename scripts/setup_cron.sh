@@ -4,9 +4,9 @@
 echo "🔧 设置 LeetCode 笔记每天9点自动同步..."
 echo ""
 
-# 获取当前脚本所在目录的绝对路径
-SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
-PYTHON_SCRIPT="$SCRIPT_DIR/leetcode_notes_crawler.py"
+# 获取当前脚本所在目录的绝对路径（脚本在 scripts 目录，项目根目录在上一层）
+SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && cd .. && pwd )"
+PYTHON_SCRIPT="$SCRIPT_DIR/src/leetcode_notes_crawler.py"
 LOG_FILE="$SCRIPT_DIR/sync.log"
 
 # 找到 python3 的完整路径

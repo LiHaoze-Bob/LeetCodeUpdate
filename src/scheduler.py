@@ -6,11 +6,17 @@ LeetCode 笔记定时同步调度器
 """
 
 import os
+import sys
 import time
 import schedule
 import subprocess
 import logging
 from datetime import datetime
+
+# 添加项目根目录到路径
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from src.cookie_validator import CookieValidator
 
 # 配置日志
 logging.basicConfig(
@@ -31,9 +37,29 @@ def sync_notes():
     logger.info("🚀 开始执行 LeetCode 笔记同步任务...")
     logger.info("=" * 60)
     
+    # 🔐 先验证 Cookie 有效性
+    logger.info("🔐 验证 Cookie 有效性...")
+    try:
+        validator = CookieValidator()
+        validation = validator.validate(verbose=False)
+        
+        if not validation["valid"]:
+            logger.error("❌ Cookie 验证失败: %s", validation["message"])
+            logger.error("🔧 请更新 .env 文件中的 Cookie 配置")
+            logger.error("📖 详细步骤请参考《抓包指南.md》")
+            logger.info("=" * 60)
+            return
+        
+        logger.info("✅ Cookie 有效，当前用户: %s", validation["user_info"]["username"])
+        
+    except Exception as e:
+        logger.error("❌ Cookie 验证异常: %s", str(e))
+        logger.info("=" * 60)
+        return
+    
     # 获取当前脚本所在目录
-    script_dir = os.path.dirname(os.path.abspath(__file__))
-    crawler_script = os.path.join(script_dir, 'leetcode_notes_crawler.py')
+    script_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    crawler_script = os.path.join(script_dir, 'src', 'leetcode_notes_crawler.py')
     
     try:
         # 执行爬虫脚本

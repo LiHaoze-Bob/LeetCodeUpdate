@@ -1,10 +1,16 @@
 import os
+import sys
 import re
 import time
 import json
 import requests
 import warnings
 from dotenv import load_dotenv
+
+# 添加项目根目录到路径
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from src.cookie_validator import CookieValidator
 
 # 解决SSL版本警告
 try:
@@ -273,6 +279,41 @@ def crawl_leetcode_notes():
         print("   LEETCODE_CSRFTOKEN='你的csrftoken'")
         print("   LEETCODE_SLSSESSION='你的slsession'")
         return
+    
+    # 🔐 验证 Cookie 有效性（新增）
+    print("\n🔐 开始验证 Cookie 有效性...")
+    validator = CookieValidator()
+    validation_result = validator.validate(verbose=False)
+    
+    if not validation_result["valid"]:
+        print("\n" + "=" * 60)
+        print(validation_result["message"])
+        print("=" * 60)
+        print("\n🔧 如何更新 Cookie：")
+        print("   1. 打开浏览器无痕模式")
+        print("   2. 访问 https://leetcode.cn/notes/my-notes/")
+        print("   3. 登录你的账号")
+        print("   4. 按 F12 打开开发者工具，切换到 Network 标签")
+        print("   5. 刷新页面，找到 graphql 请求")
+        print("   6. 复制 Request Headers 中的 Cookie 字段")
+        print("   7. 更新 .env 文件中的对应值\n")
+        print("📖 详细步骤请参考《抓包指南.md》\n")
+        return
+    
+    print(f"✅ Cookie 验证通过！当前用户: {validation_result['user_info']['username']}")
+    
+    # 检查笔记访问权限
+    notes_check = validator.check_notes_access(verbose=False)
+    if not notes_check["accessible"]:
+        print(f"\n❌ {notes_check['message']}")
+        print("请确认 Cookie 对应的账号有访问权限\n")
+        return
+    
+    if notes_check['notes_count'] == 0:
+        print(f"⚠️ {notes_check['message']}")
+        print("如果你的账号有笔记但这里显示0条，请检查 Cookie 是否对应正确的账号\n")
+    else:
+        print(f"✅ 笔记访问正常，检测到 {notes_check['notes_count']} 条笔记\n")
     
     # 验证并创建笔记目录
     if not os.path.exists(OBSIDIAN_NOTES_PATH):
