@@ -327,6 +327,33 @@ python3 debug_notes.py
 ```bash
 python3 api_detector.py
 ```
+#### 4. Obdisian内部显示元数据
+
+***工具:***  
+依赖Obdisian内部插件**Dataview**([其项目地址](https://github.com/blacksmithgu/obsidian-dataview))
+
+
+***操作方法:***  
+打开Obsidian -> 打开左下角设置 -> 在第三方插件中关闭安全模式 
+-> 在插件市场中安装Dataview -> 在笔记目录外写入Index.md文件
+
+Index.md参考以下形式：
+
+```yml
+TABLE 
+	id AS "题号", 
+	title AS "题目名称", 
+	difficulty AS "难度", 
+	tags AS "标签", 
+	file.mtime AS "最后更新时间" FROM #LeetCode 
+	SORT id ASC
+```
+
+
+***扩展功能:***  
+若想要显示其他元数据，可以在leetcode_notes_crawler.py中添加获取其他元数据的功能   
+（***To be continued...***）
+
 
 ---
 
@@ -589,9 +616,9 @@ MIT License
 
 ## 📮 联系方式
 
-- 作者: [Your Name]
-- Email: [Your Email]
-- GitHub: [Your GitHub]
+- 作者: Haoze Li
+- Email: haoze.li@outlook.com
+- GitHub: https://github.com/LiHaoze-Bob
 
 ---
 
@@ -599,6 +626,6 @@ MIT License
 
 **如果这个项目对你有帮助，请给一个 ⭐ Star！**
 
-Made with ❤️ by [Your Name]
+Made with ❤️ by Haoze Li
 
 </div>
