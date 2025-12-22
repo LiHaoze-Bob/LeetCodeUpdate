@@ -71,7 +71,7 @@ class CookieValidator:
                 "X-CSRFToken": self.cookies["csrftoken"],
                 "Referer": "https://leetcode.cn/",
                 "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36",
-                "Cookie": f"csrftoken={self.cookies['csrftoken']}; sl-session={self.cookies['slsession']}; LEETCODE_SESSION={self.cookies['session']}"
+                "Cookie": f"csrftoken={self.cookies['csrftoken']}; slsession={self.cookies['slsession']}; LEETCODE_SESSION={self.cookies['session']}"
             }
             
             # 查询用户状态
@@ -97,6 +97,14 @@ class CookieValidator:
             # 检查响应状态
             if response.status_code != 200:
                 result["message"] = f"❌ 请求失败，状态码: {response.status_code}"
+                # 如果是403错误，也认为是Cookie过期
+                if response.status_code == 403:
+                    result["message"] = "❌ Cookie 已失效（403错误）"
+                    # 发送通知
+                    if self.enable_notification and self.notifier:
+                        self.notifier.notify_cookie_expired()
+                        self.notifier.create_reminder_file("Cookie 已过期（403错误），请及时更新以继续同步笔记")
+                
                 if verbose:
                     print(result["message"])
                 return result
@@ -195,7 +203,7 @@ class CookieValidator:
                 "X-CSRFToken": self.cookies["csrftoken"],
                 "Referer": "https://leetcode.cn/notes/my-notes/",
                 "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
-                "Cookie": f"csrftoken={self.cookies['csrftoken']}; sl-session={self.cookies['slsession']}; LEETCODE_SESSION={self.cookies['session']}"
+                "Cookie": f"csrftoken={self.cookies['csrftoken']}; slsession={self.cookies['slsession']}; LEETCODE_SESSION={self.cookies['session']}"
             }
             
             # 使用与主程序相同的查询

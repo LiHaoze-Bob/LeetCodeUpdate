@@ -108,7 +108,7 @@ def get_note_problems(session):
     print("\n📋 正在通过GraphQL API爬取笔记题目列表...")
     
     # 尝试不同类型的笔记
-    note_types = ["QUESTION_NOTE", "LEETBOOK_NOTE", "ALL"]
+    note_types = ["QUESTION_NOTE", "LEETBOOK_NOTE"]
     all_problems = []
     
     for note_type in note_types:
@@ -127,7 +127,7 @@ def get_note_problems(session):
                     "X-CSRFToken": MANUAL_COOKIES["csrftoken"],
                     "Referer": "https://leetcode.cn/notes/my-notes/",
                     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",
-                    "Cookie": f"csrftoken={MANUAL_COOKIES['csrftoken']}; sl-session={MANUAL_COOKIES['slsession']}; LEETCODE_SESSION={MANUAL_COOKIES['session']}"
+                    "Cookie": f"csrftoken={MANUAL_COOKIES['csrftoken']}; slsession={MANUAL_COOKIES['slsession']}; LEETCODE_SESSION={MANUAL_COOKIES['session']}"
                 }
                 
                 # 构造GraphQL请求体

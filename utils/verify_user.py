@@ -28,7 +28,7 @@ def verify_user():
         "X-CSRFToken": COOKIES["csrftoken"],
         "Referer": "https://leetcode.cn/",
         "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36",
-        "Cookie": f"csrftoken={COOKIES['csrftoken']}; sl-session={COOKIES['slsession']}; LEETCODE_SESSION={COOKIES['session']}"
+        "Cookie": f"csrftoken={COOKIES['csrftoken']}; slsession={COOKIES['slsession']}; LEETCODE_SESSION={COOKIES['session']}"
     }
     
     # 获取当前用户信息
